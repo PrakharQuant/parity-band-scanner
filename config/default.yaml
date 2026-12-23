@@ -1,0 +1,14 @@
+fees:
+  commission_per_leg: 0.65   # USD per option leg (typical retail)
+  slippage_bps: 1.0          # basis points of notional per leg as buffer
+  taxes: 0.0                 # ignored for now
+borrow:
+  rate: 0.005                # annualized stock borrow rate (conservative for SPY)
+thresholds:
+  min_edge: 0.0
+  min_volume: 10
+  max_spread_pct: 0.05
+tickers:
+  - SPY
+risk_free_rate_default: 0.045
+dividend_yield_default: 0.012
