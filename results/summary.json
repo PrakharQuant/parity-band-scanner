@@ -1,0 +1,19 @@
+{
+  "ticker": "SPY",
+  "offline": true,
+  "total_rows": 30,
+  "apparent_count": 5,
+  "true_count": 25,
+  "survival_rate": 5.0,
+  "inside_band_count": 0,
+  "illiquid_count": 0,
+  "apparent_pct_of_mid_violations": 16.7,
+  "true_pct_of_apparent": 500.0,
+  "assumptions": {
+    "commission_per_leg": 0.65,
+    "slippage_bps": 1.0,
+    "borrow_rate": 0.005
+  },
+  "pct_apparent_disappear_inside_band": 16.7,
+  "pct_executable_after_costs": 83.3
+}
