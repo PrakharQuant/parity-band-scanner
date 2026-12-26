@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parity Band Scanner</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { color: #0366d6; }
+    a { color: #0366d6; }
+    pre { background: #f6f8fa; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+    th { background: #f6f8fa; }
+    .badge { display: inline-block; margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Parity Band Scanner</h1>
+  <p><strong>Put-call parity is a band, not an equation.</strong></p>
+  <p>Built by <a href="mailto:bestofprakhar@gmail.com">Prakhar Gupta</a> · <a href="https://www.linkedin.com/in/prakhar-gupta-5b7250372/">LinkedIn</a> · <a href="https://x.com/PrakharQuant">X / Twitter</a></p>
+
+  <h2>The Insight</h2>
+  <p>Classic put-call parity is usually written as an equality using mid prices. In reality the market quotes a bid and an ask for every leg, so the no-arbitrage region is a band whose width is the sum of the three spreads.</p>
+  <p>A mid-price residual that looks like a violation often sits comfortably inside that band. Only when the residual exceeds half the band width <em>and</em> the executable conversion or reversal edge survives commissions, slippage and borrow costs do we call it a true violation.</p>
+  <p>On the committed SPY sample snapshot, roughly 17% of the mid-price residuals that exceed the band half-width are erased once costs are applied; the remaining 83% still show a positive net edge under default assumptions. True arbitrage remains rare and path-dependent.</p>
+
+  <h2>Quickstart</h2>
+  <pre><code>pip install -r requirements.txt
+export PYTHONPATH=src
+python -m parity_band.cli scan --offline</code></pre>
+  <p>Online (requires network):</p>
+  <pre><code>python -m parity_band.cli scan --ticker SPY</code></pre>
+  <p>Notebooks:</p>
+  <ul>
+    <li><a href="https://github.com/PrakharQuant/parity-band-scanner/blob/main/notebooks/01_explore_parity_band.ipynb">01 Explore</a></li>
+    <li><a href="https://github.com/PrakharQuant/parity-band-scanner/blob/main/notebooks/02_violation_analysis.ipynb">02 Violation Analysis</a></li>
+    <li><a href="https://github.com/PrakharQuant/parity-band-scanner/blob/main/notebooks/03_cost_impact.ipynb">03 Cost Impact</a></li>
+  </ul>
+
+  <h2>What It Computes</h2>
+  <table>
+    <tr><th>Classification</th><th>Meaning</th></tr>
+    <tr><td>inside_band</td><td>|M| ≤ band/2</td></tr>
+    <tr><td>apparent_violation</td><td>mid residual outside band but net edge ≤ threshold after costs</td></tr>
+    <tr><td>true_violation</td><td>net executable conversion or reversal > threshold</td></tr>
+    <tr><td>illiquid</td><td>zero/missing bid or extreme relative spread</td></tr>
+  </table>
+  <p>Conversion executable when: <em>C<sub>b</sub> - P<sub>a</sub> - S<sub>a</sub> + PV(K) + D > 0</em></p>
+  <p>Reversal executable when: <em>P<sub>b</sub> - C<sub>a</sub> + S<sub>b</sub> - PV(K) - D > 0</em></p>
+  <p>See the full <a href="https://github.com/PrakharQuant/parity-band-scanner">README on GitHub</a> for formulas, results, desk uses and roadmap.</p>
+</body>
+</html>
