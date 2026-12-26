@@ -13,23 +13,23 @@ Built by [Prakhar Gupta](mailto:bestofprakhar@gmail.com) · [LinkedIn](https://w
 
 Textbooks write put-call parity as an equality using mid prices:
 
-\[
+$$
 C_{\text{mid}} - P_{\text{mid}} = S_{\text{mid}} - PV(K) - D
-\]
+$$
 
 In a live market every leg has a bid and an ask. The no-arbitrage region is therefore a **band** whose width is the sum of the three spreads:
 
-\[
+$$
 \text{band} = (C_a - C_b) + (P_a - P_b) + (S_a - S_b)
-\]
+$$
 
 A mid-price residual
 
-\[
+$$
 M = C_{\text{mid}} - P_{\text{mid}} - S_{\text{mid}} + PV(K) + D
-\]
+$$
 
-is only an *apparent* violation when \( |M| > \text{band}/2 \). It becomes a *true* (executable) violation only when the corresponding conversion or reversal edge remains positive after commissions, a slippage buffer and stock-borrow cost.
+is only an *apparent* violation when $|M| > \text{band}/2$. It becomes a *true* (executable) violation only when the corresponding conversion or reversal edge remains positive after commissions, a slippage buffer and stock-borrow cost.
 
 On the committed SPY sample (30 liquid near-term strikes), **16.7%** of the mid-price residuals that sit outside the band are erased once realistic costs are applied; under default assumptions **83.3%** still show a positive net edge. True arbitrage is rare, path-dependent and capital-intensive — the scanner is a diagnostic, not a trading system.
 
@@ -54,15 +54,15 @@ Notebooks:
 
 | Classification       | Definition |
 |----------------------|------------|
-| `inside_band`        | \( \|M\| \le \text{band}/2 \) |
+| `inside_band`        | $|M| \le \text{band}/2$ |
 | `apparent_violation` | mid residual outside band, but net executable edge ≤ threshold after costs |
 | `true_violation`     | net conversion or reversal profit > threshold |
 | `illiquid`           | zero/missing bid or relative spread > 20% |
 
 **Executable conditions** (before costs):
 
-- Conversion: \( C_b - P_a - S_a + PV(K) + D > 0 \)
-- Reversal: \( P_b - C_a + S_b - PV(K) - D > 0 \)
+- Conversion: $C_b - P_a - S_a + PV(K) + D > 0$
+- Reversal: $P_b - C_a + S_b - PV(K) - D > 0$
 
 Net profit subtracts `fees = commission × legs + slippage_buffer` and `borrow_cost = borrow_rate × S_mid × T`. All parameters live in `config/default.yaml` and can be overridden via CLI.
 
